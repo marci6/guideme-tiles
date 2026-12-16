@@ -1,0 +1,41 @@
+{
+  "format": "guideme-slope-aspect-v1",
+  "tiles": "{z}/{x}/{y}.png",
+  "minzoom": 11,
+  "maxzoom": 15,
+  "bounds": [
+    6.79303,
+    45.46179,
+    7.94293,
+    45.99181
+  ],
+  "encoding": "greyscale byte = slope_class * 8 + aspect_sector; 255 transparent",
+  "slopeClasses": [
+    "<10",
+    "10-26",
+    "27-29",
+    "30-34",
+    "35",
+    "36-39",
+    "40-44",
+    ">=45"
+  ],
+  "aspectSectors": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+  ],
+  "tileCount": {
+    "11": 31,
+    "12": 95,
+    "13": 337,
+    "14": 1239,
+    "15": 4701
+  },
+  "source": "DTM 2005/2008 passo 2 m, Regione Autonoma Valle d'Aosta, CC BY 4.0"
+}
