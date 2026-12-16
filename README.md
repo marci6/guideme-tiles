@@ -35,3 +35,17 @@ shared under the same CC BY 4.0 licence. Credit:
 The original elevation survey dates from 2005/2008: later changes to the
 terrain are not included. These tiles are a planning aid and do not say
 whether a slope is safe.
+
+## Ski touring itineraries
+
+`routes/routes.geojson` holds the ski touring itineraries of
+[camptocamp.org](https://www.camptocamp.org) inside the avalanche bulletin
+zones of Valle d'Aosta, the French massifs and the Swiss (Valais) regions
+near it: lines where Camptocamp has a track, points otherwise, with title,
+elevations, climb, grades and aspects. Each feature has its Camptocamp `id`
+(page: `https://www.camptocamp.org/routes/{id}`).
+
+Content by the camptocamp.org contributors, **CC BY-SA 3.0**
+(https://creativecommons.org/licenses/by-sa/3.0/); this file is shared under
+the same licence. Updated weekly by `.github/workflows/routes.yml` with
+`scripts/c2c_routes.py` (zones in `zones/`, EAWS micro-regions, CC0).

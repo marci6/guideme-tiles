@@ -1,0 +1,35 @@
+name: Update Camptocamp itineraries
+
+# Weekly refresh of routes/routes.geojson (ski touring itineraries of
+# camptocamp.org, CC BY-SA 3.0, for Valle d'Aosta and the French and
+# Swiss areas near it). Only routes whose version changed are fetched.
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch itineraries
+        run: |
+          python scripts/c2c_routes.py \
+            --zones zones/IT-23_micro-regions.geojson zones/FR_alps.geojson zones/CH_valais.geojson \
+            --previous routes/routes.geojson \
+            --out routes --delay 1.0
+      - name: Commit when changed
+        run: |
+          git config user.name "guideme-bot"
+          git config user.email "guideme-bot@users.noreply.github.com"
+          git add routes
+          git diff --cached --quiet || git commit -m "Weekly itineraries update"
+          git push
