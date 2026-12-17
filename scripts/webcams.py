@@ -97,8 +97,8 @@ def main():
         json.dump(
             {
                 "type": "FeatureCollection",
+                # No timestamp: the file only changes when a webcam does.
                 "attribution": "Webcams provided by windy.com",
-                "updated": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()),
                 "features": feats,
             },
             f,
