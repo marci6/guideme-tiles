@@ -32,6 +32,16 @@ classified, reprojected to Web Mercator and cut into tiles. The tiles are
 shared under the same CC BY 4.0 licence. Credit:
 "Pendenze 2 m © Regione Autonoma Valle d'Aosta (CC BY 4.0)".
 
+The Chamonix valley (French side, about 6.70-7.05 E, 45.78-46.06 N) is
+in the same tiles, made by `pipeline/neighbour_slopes.py` from **IGN RGE
+ALTI** (1 m where available, Geoplateforme altimetry service), Licence
+Ouverte / Open Licence Etalab 2.0
+(https://www.etalab.gouv.fr/licence-ouverte-open-licence): elevations
+sampled at 3 m in Lambert 93, warped to the zoom-15 Web Mercator grid,
+slope and aspect with Horn's method, cut to the French avalanche zones.
+Where both exist, the Valle d'Aosta data wins. Credit: "Pendenze
+Chamonix © IGN RGE ALTI (Licence Ouverte)".
+
 The original elevation survey dates from 2005/2008: later changes to the
 terrain are not included. These tiles are a planning aid and do not say
 whether a slope is safe.
