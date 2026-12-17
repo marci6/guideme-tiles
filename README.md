@@ -59,3 +59,13 @@ Content by the camptocamp.org contributors, **CC BY-SA 3.0**
 (https://creativecommons.org/licenses/by-sa/3.0/); this file is shared under
 the same licence. Updated weekly by `.github/workflows/routes.yml` with
 `scripts/c2c_routes.py` (zones in `zones/`, EAWS micro-regions, CC0).
+
+## Webcams
+
+`webcams/webcams.geojson`: public webcams over Valle d'Aosta and the
+French and Swiss areas near it, from the Windy Webcams API
+(`scripts/webcams.py`, weekly workflow `webcams.yml`, needs the repository
+secret `WINDY_API_KEY`). Each point has the webcam id, title, place, the
+URL of its current image on imgproxy.windy.com, its windy.com page and
+today's timelapse. Webcams provided by windy.com: show the credit and link
+to the webcam page.

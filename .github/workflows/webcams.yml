@@ -1,0 +1,37 @@
+name: Update webcams
+
+# Weekly refresh of webcams/webcams.geojson: public webcams over the app's
+# area from the Windy Webcams API (scripts/webcams.py). Needs the
+# repository secret WINDY_API_KEY. The images themselves are loaded by the
+# app straight from windy.com; this list holds no key.
+on:
+  schedule:
+    - cron: "23 3 * * 3"   # Wednesdays 03:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch webcams
+        env:
+          WINDY_API_KEY: ${{ secrets.WINDY_API_KEY }}
+        run: python scripts/webcams.py --out webcams/webcams.geojson
+      - name: Commit when changed
+        run: |
+          git config user.name "guideme-bot"
+          git config user.email "guideme-bot@users.noreply.github.com"
+          git add webcams
+          # "updated" changes every run: commit only if a webcam changed.
+          if git diff --cached --numstat webcams | awk '{s+=$1} END {exit !(s>1)}'; then
+            git commit -m "Weekly webcams update"
+            git push
+          fi
