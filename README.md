@@ -37,8 +37,8 @@ in the same tiles, made by `pipeline/neighbour_slopes.py` from **IGN RGE
 ALTI** (1 m where available, Geoplateforme altimetry service), Licence
 Ouverte / Open Licence Etalab 2.0
 (https://www.etalab.gouv.fr/licence-ouverte-open-licence): elevations
-sampled at 3 m in Lambert 93, warped to the zoom-15 Web Mercator grid,
-slope and aspect with Horn's method, cut to the French avalanche zones.
+sampled at 2 m in Lambert 93, averaged onto the zoom-15 Web Mercator
+grid, smoothed with a 3 x 3 mean, slope and aspect with Horn's method, cut to the French avalanche zones.
 Where both exist, the Valle d'Aosta data wins. Credit: "Pendenze
 Chamonix © IGN RGE ALTI (Licence Ouverte)".
 
